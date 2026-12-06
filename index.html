@@ -13,11 +13,22 @@
 <details><summary class="compact">Récupérer les copies de sécurité locales</summary><p class="notice">En cas de problème, ce fichier conserve les données brutes et les brouillons archivés sur cet appareil. Il peut contenir des informations personnelles ; garde-le en lieu sûr.</p><button onclick="exportRescue()">Exporter les copies de sécurité</button></details>
 <p class="notice">Connecte-toi au même compte Google sur chaque appareil. « Synchronisé » confirme l’enregistrement en ligne. Les données antérieures de ce navigateur restent en mode local jusqu’à leur import volontaire. Les sauvegardes JSON restent disponibles.</p>
 </section>
-<section class="card"><div class="top"><span id="today" class="muted"></span><span id="status" class="muted">Prêt</span></div><div id="clock" class="big">0 h 00</div><div class="muted">Aujourd'hui · temps enregistré hors repas</div></section>
-<section class="card"><h2>Pointage rapide</h2><div class="buttons"><button class="green" onclick="point('start')">▶ Début journée</button><button onclick="point('mealStart')">🍽 Début repas</button><button onclick="point('mealEnd')">✓ Fin repas</button><button class="red" onclick="point('end')">■ Fin journée</button></div><p class="status" id="msg"></p></section>
+<section class="card"><div class="top"><span id="today" class="muted"></span><span id="status" class="muted">Prêt</span></div><div id="clock" class="big">0 h 00</div><div class="muted">Aujourd’hui · temps enregistré hors repas</div>
+<div class="line"><label for="dailyTarget">Objectif du jour (HH:MM)</label><input id="dailyTarget" type="text" value="07:00" maxlength="5" aria-describedby="dailyTargetHelp"></div>
+<p id="dailyTargetHelp" class="notice">Entre une durée entre 00:01 et 24:00. Réglage enregistré sur cet appareil.</p>
+<div class="summary"><div><span id="dailyBalanceLabel">Temps restant</span><b id="dailyBalance">—</b></div><div>Fin estimée<b id="expectedEnd">—</b></div></div>
+<div class="line"><span>Solde de la semaine actuelle sur 35 h</span><strong id="liveWeekBalance">—</strong></div>
+<details><summary>Prévoir la prochaine intervention</summary>
+<div class="line"><label for="tripOut">Trajet aller (min)</label><input id="tripOut" type="number" min="0" max="1440" step="1" value="0"></div>
+<div class="line"><label for="visit">Intervention (min)</label><input id="visit" type="number" min="0" max="1440" step="1" value="0"></div>
+<div class="line"><label for="tripBack">Trajet retour (min)</label><input id="tripBack" type="number" min="0" max="1440" step="1" value="0"></div>
+<div class="line"><span>Disponible sur place, retour réservé</span><strong id="visitBudget">—</strong></div>
+<div class="line"><span>Total prévu avec retour</span><strong id="projectedTime">—</strong></div>
+<p class="notice" id="tripResult"></p>
+</details></section>
 <section class="card"><div class="nav"><button onclick="shift(-7)">‹ Semaine</button><strong id="weekLabel"></strong><button onclick="shift(7)">Semaine ›</button></div><div class="week" id="weekDays"></div><p class="notice">Choisir un jour charge ses horaires enregistrés. Le compteur du haut concerne uniquement aujourd’hui.</p></section>
-<section class="card"><div class="top"><h2>Récapitulatif mensuel</h2><input type="month" id="month" onchange="drawMonth()"></div><p class="notice">Mois civil, indépendant des autres mois. Les semaines restent calculées séparément. Une clôture de paie différente pourra être renseignée ultérieurement.</p><div class="summary"><div>Présence hors pauses<b id="monthlyNet">—</b></div><div>Estimation après trajets<b id="monthlyCo">—</b></div><div>Jours enregistrés<b id="monthlyDays">—</b></div><div>Pauses incomplètes<b id="monthlyMissing">—</b></div></div><p class="notice">Les déductions de 30 min matin et soir sont des hypothèses, non des heures légalement validées.</p><h2>Comparaison avec le bulletin</h2><div class="line"><label for="paid">Heures déclarées sur la paie (HH:MM)</label><input id="paid" type="text" inputmode="numeric" placeholder="ex. 151:40"></div><div class="line"><label for="paynote">Référence / période du bulletin</label><input id="paynote" type="text" placeholder="ex. paie octobre"></div><button class="save" onclick="savePayroll()">Enregistrer la comparaison mensuelle</button><div class="line"><span>Écart brut avec la présence hors pauses</span><strong id="payGap">—</strong></div><p class="notice">Écart documentaire à analyser : ce chiffre n'est pas une créance salariale calculée. Pauses manquantes, absences, organisation du temps de travail et période de paie peuvent le modifier.</p><h2>Récupérations (distinctes des heures travaillées)</h2><div class="line"><label for="recDate">Date</label><input id="recDate" type="date"></div><div class="line"><label for="recTime">Durée (HH:MM)</label><input id="recTime" type="text" placeholder="01:00"></div><div class="line"><label for="recNote">Motif / demandeur</label><input id="recNote" type="text" placeholder="Repos demandé par…"></div><button onclick="addRecovery()">Ajouter une récupération</button><div id="recList" class="compact"></div><p class="notice">Une récupération ne supprime ni les heures effectuées ni leur historique. La conformité du dispositif reste à vérifier.</p><button onclick="exportCSV()">Exporter le détail mensuel (CSV)</button></section>
-<section class="card"><h2>Horaires et corrections</h2><div class="line"><label for="date">Journée sélectionnée</label><input id="date" type="date" onchange="choose(this.value)"></div><p id="chosen" style="color:#17786e;font-weight:650"></p>
+<section class="card"><div class="top"><h2>Récapitulatif mensuel</h2><input type="month" id="month" onchange="drawMonth()"></div><p class="notice">Mois civil, indépendant des autres mois. Les semaines restent calculées séparément. Une clôture de paie différente pourra être renseignée ultérieurement.</p><div class="summary"><div>Présence hors pauses<b id="monthlyNet">—</b></div><div>Estimation après trajets<b id="monthlyCo">—</b></div><div>Jours enregistrés<b id="monthlyDays">—</b></div><div>Pauses incomplètes<b id="monthlyMissing">—</b></div></div><p class="notice">Les déductions de 30 min matin et soir sont des hypothèses, non des heures légalement validées.</p><h2>Comparaison avec le bulletin</h2><div class="line"><label for="paid">Heures déclarées sur la paie (HH:MM)</label><input id="paid" type="text" inputmode="numeric" placeholder="ex. 151:40"></div><div class="line"><label for="paynote">Référence / période du bulletin</label><input id="paynote" type="text" placeholder="ex. paie octobre"></div><button class="save" onclick="savePayroll()">Enregistrer la comparaison mensuelle</button><div class="line"><span>Écart brut avec la présence hors pauses</span><strong id="payGap">—</strong></div><p class="notice">Écart documentaire à analyser : ce chiffre n'est pas une créance salariale calculée. Pauses manquantes, absences, organisation du temps de travail et période de paie peuvent le modifier.</p><h2>Récupérations (distinctes des heures travaillées)</h2><div class="line"><label for="recDate">Date</label><input id="recDate" type="date"></div><div class="line"><label for="recTime">Durée (HH:MM)</label><input id="recTime" type="text" placeholder="01:00"></div><button onclick="addRecovery()">Ajouter une récupération</button><div id="recList" class="compact"></div><p class="notice">Une récupération ne supprime ni les heures effectuées ni leur historique. La conformité du dispositif reste à vérifier.</p><button onclick="exportCSV()">Exporter le détail mensuel (CSV)</button></section>
+<section class="card"><h2>Horaires et corrections</h2><p class="notice">Reporte les horaires de Synchroteam, puis enregistre la journée pour actualiser le compteur.</p><div class="line"><label for="date">Journée sélectionnée</label><input id="date" type="date" onchange="choose(this.value)"></div><p id="chosen" style="color:#17786e;font-weight:650"></p>
 <div class="line"><label for="start">Début journée</label><input id="start" type="time"></div>
 <div class="line"><label for="mealStart">Début repas</label><input id="mealStart" type="time"></div>
 <div class="line"><label for="mealEnd">Fin repas</label><input id="mealEnd" type="time"></div>
@@ -60,12 +71,68 @@ function total(start){var t=0,co=0,missing=false;for(var i=0;i<7;i++){var d=db[a
 function showDate(){var d=db[selected]||{};el('date').value=selected;el('chosen').textContent=asDate(selected).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});['start','mealStart','mealEnd','end'].forEach(function(k){el(k).value=d[k]||''});el('note').value=d.note||'';var n=calc(d);el('net').textContent=n===null?'—':fmt(n)+(d.mealStart&&d.mealEnd?'':' · pause à compléter');el('ded').textContent=n===null?'—':'1 h 00';el('company').textContent=n===null?'—':fmt(Math.max(0,n-60));el('audit').textContent=(d.audit||[]).join('\n')||'Aucune correction';}
 function render(){showDate();var mon=monday(selected),start=localDate(mon);
 drawWeek();drawMonth();var t=total(start);el('weekly').textContent=fmt(t.t)+(t.missing?' *':'');el('weeklyCompany').textContent=fmt(t.co)+(t.missing?' *':'');el('difference').textContent=(t.t>=2100?'+':'−')+fmt(Math.abs(t.t-2100));tick();restoreDraftFields()}
-function tick(){var now=new Date(),today=localDate(now),d=db[today]||{};el('today').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});el('status').textContent=d.end?'Terminée':d.start?'En cours':'Prêt';var n=calc(d);if(n===null&&d.start&&!d.end){n=min(now.toTimeString().slice(0,5))-min(d.start);if(d.mealStart){var end=d.mealEnd||now.toTimeString().slice(0,5);n-=Math.max(0,min(end)-min(d.mealStart))}}el('clock').textContent=fmt(Math.max(0,n||0))}
+var targetKey='mes_heures_objectif_journalier_v1';
+var targetInput=el('dailyTarget');
+try{
+ var storedTarget=localStorage.getItem(targetKey);
+ if(validTarget(storedTarget)!==null)targetInput.value=storedTarget;
+}catch(e){}
+function validTarget(value){
+ var minutes=minutesText(value);
+ return minutes!==null&&minutes>0&&minutes<=1440?minutes:null;
+}
+targetInput.addEventListener('change',function(){
+ if(validTarget(targetInput.value)!==null){
+  try{localStorage.setItem(targetKey,targetInput.value.trim())}catch(e){}
+ }
+ tick();
+});
+['tripOut','visit','tripBack'].forEach(function(id){el(id).addEventListener('input',tick)});
+targetInput.addEventListener('input',tick);
+
+function tick(){
+ var now=new Date(),today=localDate(now),d=db[today]||{};
+ var paused=d.start&&!d.end&&d.mealStart&&!d.mealEnd;
+ var active=d.start&&!d.end&&!paused;
+ var clockTime=now.toTimeString().slice(0,5);
+ var n=calc(d);
+ if(n===null&&d.start){
+  var current=min(clockTime),start=min(d.start);
+  var pauseStart=min(d.mealStart),pauseEnd=min(d.mealEnd);
+  var stop=paused?Math.min(current,pauseStart):current;
+  var meal=d.mealStart&&d.mealEnd?Math.max(0,Math.min(current,pauseEnd)-pauseStart):0;
+  n=Math.max(0,stop-start-meal);
+ }
+ n=n||0;
+ el('today').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ el('status').textContent=d.end?'Terminée':paused?'En pause':d.start?'En cours':'Prêt';
+ el('clock').textContent=fmt(n);
+
+ var target=validTarget(targetInput.value),remaining=target===null?null:target-n;
+ targetInput.setAttribute('aria-invalid',String(target===null));
+ var balance=el('dailyBalance');
+ el('dailyBalanceLabel').textContent=remaining<0?'Objectif dépassé':'Temps restant';
+ balance.textContent=remaining===null?'—':fmt(Math.abs(remaining));
+ balance.style.color=remaining===null?'':remaining<0?'#a13231':remaining<=30?'#9a4f09':'';
+ var finish=active&&remaining>0?new Date(now.getTime()+remaining*60000):null;
+ el('expectedEnd').textContent=finish?finish.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+(localDate(finish)!==today?' · demain':''):'—';
+
+ var week=total(localDate(monday(today)));
+ var weekBalance=week.t+(d.end?0:n)-2100;
+ el('liveWeekBalance').textContent=(weekBalance>0?'+':'')+fmt(weekBalance)+(week.missing?' · provisoire':'');
+
+ var fields=['tripOut','visit','tripBack'].map(el);
+ var validPlan=fields.every(function(input){return input.validity.valid});
+ var trip=fields.map(function(input){return Number(input.value)});
+ var projected=n+trip[0]+trip[1]+trip[2];
+ el('visitBudget').textContent=validPlan&&remaining!==null?fmt(Math.max(0,remaining-trip[0]-trip[2])):'—';
+ el('projectedTime').textContent=validPlan?fmt(projected):'—';
+ el('tripResult').textContent=!validPlan?'Entre des durées entières entre 0 et 1 440 min.':target===null?'Renseigne ton objectif du jour.':projected>target?'Dépassement prévu de '+fmt(projected-target)+'.':'Marge prévue de '+fmt(target-projected)+'.';
+}
 window.choose=function(s){if(!leaveForm())return;if(!/^\d{4}-\d\d-\d\d$/.test(s))return;selected=s;el('saved').textContent='';render()};
 window.shift=function(n){if(!leaveForm())return;selected=add(asDate(selected),n);render()};
 window.saveDay=function(){if(storageBlocked())return;var d=db[selected]||{audit:[]},newD={};['start','mealStart','mealEnd','end'].forEach(function(k){newD[k]=el(k).value});newD.note=el('note').value;if(newD.mealStart!==''&&newD.mealEnd!==''&&min(newD.mealEnd)<min(newD.mealStart)){el('saved').textContent='Vérifie les horaires du repas.';return}
 d.audit=d.audit||[];var changed=false;Object.keys(newD).forEach(function(k){if((d[k]||'')!==newD[k]){d.audit.push(new Date().toLocaleString('fr-FR')+' : '+k+' '+(d[k]||'vide')+' → '+(newD[k]||'vide'));d[k]=newD[k];changed=true}});db[selected]=d;clearDraftFields(['start','mealStart','mealEnd','end','note']);var ok=persist();render();el('saved').textContent=ok?(changed?'✓ Enregistré et totaux recalculés':'Aucun changement à enregistrer'):'Stockage non disponible'};
-window.point=function(k){if(storageBlocked()||!leaveForm())return;var s=localDate(),d=db[s]||{audit:[]};if(d[k]&&!confirm('Remplacer le pointage existant ?'))return;var v=new Date().toTimeString().slice(0,5);d.audit=d.audit||[];d.audit.push(new Date().toLocaleString('fr-FR')+' : pointage '+k+' = '+v);d[k]=v;db[s]=d;selected=s;var ok=persist();render();el('msg').textContent=ok?'✓ '+v+' enregistré sur cet appareil':'Pointage en mémoire seulement : exporte une sauvegarde JSON'};
 function downloadJSON(data,name){var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)}
 function exportPayload(days){return {format:'mes-heures-adelya',version:3,days:days,payroll:payroll,recoveries:recoveries,importHistory:importLog,exported:new Date().toISOString()}}
 window.backup=function(){downloadJSON(exportPayload(db),'Mes_heures_sauvegarde_complete_'+localDate()+'.json')};
@@ -75,9 +142,9 @@ function minutesText(v){var m=/^(\d{1,4}):(\d{2})$/.exec((v||'').trim());return 
 function monthInfo(m){var keys=Object.keys(db).filter(k=>k.slice(0,7)===m).sort(),t=0,co=0,missing=0,count=0;keys.forEach(k=>{var d=db[k],n=calc(d);if(n!==null){t+=n;co+=Math.max(0,n-60);count++;if(!d.mealStart||!d.mealEnd)missing++}});return {keys,t,co,missing,count}}
 function drawWeek(){var mon=monday(selected),start=localDate(mon);el('weekLabel').textContent=asDate(start).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});el('weekDays').innerHTML='';for(var i=0;i<7;i++){var date=add(mon,i),btn=document.createElement('button');btn.className='day'+(date===selected?' active':'')+(db[date]?' has':'');btn.textContent=['L','M','M','J','V','S','D'][i]+' '+date.slice(-2);btn.onclick=(function(k){return function(){choose(k)}})(date);el('weekDays').appendChild(btn)}}
 function drawMonth(){drawMonthData();restoreDraftFields()}
-function drawMonthData(){var m=el('month').value||selected.slice(0,7);el('month').value=m;var info=monthInfo(m),pay=payroll[m]||{};el('monthlyNet').textContent=fmt(info.t);el('monthlyCo').textContent=fmt(info.co);el('monthlyDays').textContent=info.count;el('monthlyMissing').textContent=info.missing;el('paid').value=pay.paid||'';el('paynote').value=pay.note||'';var p=minutesText(pay.paid);el('payGap').textContent=p===null?'—':fmt(info.t-p)+(info.missing?' (provisoire)':'');var list=el('recList');list.innerHTML='';recoveries.filter(r=>r.date.slice(0,7)===m).forEach(r=>{var row=document.createElement('p');row.textContent=r.date+' · '+r.duration+' · '+r.note+' ';var b=document.createElement('button');b.textContent='Supprimer';b.onclick=function(){if(storageBlocked())return;if(confirm('Supprimer cette récupération du suivi ?')){recoveries=recoveries.filter(x=>x.id!==r.id);persist();drawMonth()}};row.appendChild(b);list.appendChild(row)});if(!list.children.length)list.textContent='Aucune récupération déclarée pour ce mois.'}
+function drawMonthData(){var m=el('month').value||selected.slice(0,7);el('month').value=m;var info=monthInfo(m),pay=payroll[m]||{};el('monthlyNet').textContent=fmt(info.t);el('monthlyCo').textContent=fmt(info.co);el('monthlyDays').textContent=info.count;el('monthlyMissing').textContent=info.missing;el('paid').value=pay.paid||'';el('paynote').value=pay.note||'';var p=minutesText(pay.paid);el('payGap').textContent=p===null?'—':fmt(info.t-p)+(info.missing?' (provisoire)':'');var list=el('recList');list.innerHTML='';recoveries.filter(r=>r.date.slice(0,7)===m).forEach(r=>{var row=document.createElement('p');row.textContent=r.date+' · '+r.duration+(r.note?' · '+r.note:'')+' ';var b=document.createElement('button');b.textContent='Supprimer';b.onclick=function(){if(storageBlocked())return;if(confirm('Supprimer cette récupération du suivi ?')){recoveries=recoveries.filter(x=>x.id!==r.id);persist();drawMonth()}};row.appendChild(b);list.appendChild(row)});if(!list.children.length)list.textContent='Aucune récupération déclarée pour ce mois.'}
 window.savePayroll=function(){if(storageBlocked())return;var m=el('month').value,v=el('paid').value.trim();if(v&&minutesText(v)===null){alert('Utilise le format HH:MM, par exemple 151:40.');return}payroll[m]={paid:v,note:el('paynote').value};clearDraftFields(['paid','paynote']);var ok=persist();drawMonth();alert(ok?'Comparaison enregistrée sur cet appareil.':'Échec du stockage : exporte une sauvegarde JSON.')};
-window.addRecovery=function(){if(storageBlocked())return;var date=el('recDate').value,duration=el('recTime').value.trim(),note=el('recNote').value;if(!date||minutesText(duration)===null){alert('Indique une date et une durée HH:MM.');return}recoveries.push({id:Date.now()+'-'+recoveries.length,date,duration,note});clearDraftFields(['recDate','recTime','recNote']);var ok=persist();if(!ok)alert('Récupération en mémoire seulement : exporte une sauvegarde JSON.');el('month').value=date.slice(0,7);drawMonth();el('recTime').value='';el('recNote').value=''};
+window.addRecovery=function(){if(storageBlocked())return;var date=el('recDate').value,duration=el('recTime').value.trim();if(!date||minutesText(duration)===null){alert('Indique une date et une durée HH:MM.');return}recoveries.push({id:Date.now()+'-'+recoveries.length,date,duration,note:''});clearDraftFields(['recDate','recTime']);var ok=persist();if(!ok)alert('Récupération en mémoire seulement : exporte une sauvegarde JSON.');el('month').value=date.slice(0,7);drawMonth();el('recTime').value=''};
 function isDayKey(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&!isNaN(asDate(k).getTime())&&localDate(asDate(k))===k}
 function cleanDay(d){if(!d||typeof d!=='object'||Array.isArray(d))throw Error('Journée invalide');var result={};['start','end','mealStart','mealEnd'].forEach(function(k){var v=d[k]||'';if(typeof v!=='string'||(v&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)))throw Error('Horaire incorrect : '+k);result[k]=v});result.note=typeof d.note==='string'?d.note:'';result.audit=Array.isArray(d.audit)?d.audit.filter(x=>typeof x==='string'):[];return result}
 function signature(d){return JSON.stringify(['start','end','mealStart','mealEnd','note'].map(k=>d[k]||''))}
@@ -123,7 +190,7 @@ function accountButtons(){
 }
 function leaveForm(){if(!formDirty)return true;if(!confirm('Des champs modifiés ne sont pas enregistrés. Les abandonner ?'))return false;dirtyFields={};formDirty=false;return true}
 function installFormTracking(){
- ['start','mealStart','mealEnd','end','note','paid','paynote','recDate','recTime','recNote'].forEach(function(id){el(id).addEventListener('input',function(){dirtyFields[id]=el(id).value;formDirty=true})});
+ ['start','mealStart','mealEnd','end','note','paid','paynote','recDate','recTime'].forEach(function(id){el(id).addEventListener('input',function(){dirtyFields[id]=el(id).value;formDirty=true})});
  window.addEventListener('beforeunload',function(e){if(formDirty){e.preventDefault();e.returnValue=''}});
  window.addEventListener('online',function(){if(currentUser&&pendingCloud&&!cloudConflict)scheduleSync()});
  window.addEventListener('storage',function(e){if(currentUser&&e.key===cacheKey()){
@@ -131,7 +198,7 @@ function installFormTracking(){
  cloudConflict=true;cloudReady=false;setSync('Ce compte a été modifié dans un autre onglet. Exporte ta version si nécessaire, puis recharge cette page avant de continuer.');accountButtons()
  }});
 }
-function archiveDraft(){if(!formDirty)return;var fields={};['start','mealStart','mealEnd','end','note','paid','paynote','recDate','recTime','recNote'].forEach(k=>fields[k]=el(k).value);localStorage.setItem('mes_heures_brouillon_v1:'+ (currentUser?currentUser.uid:'local'),JSON.stringify({selected:selected,month:el('month').value,fields:fields,date:new Date().toISOString()}));dirtyFields={};formDirty=false}
+function archiveDraft(){if(!formDirty)return;var fields={};['start','mealStart','mealEnd','end','note','paid','paynote','recDate','recTime'].forEach(k=>fields[k]=el(k).value);localStorage.setItem('mes_heures_brouillon_v1:'+ (currentUser?currentUser.uid:'local'),JSON.stringify({selected:selected,month:el('month').value,fields:fields,date:new Date().toISOString()}));dirtyFields={};formDirty=false}
 function readLegacy(){
  var days=JSON.parse(localStorage.getItem(KEY)||'{}'),meta=JSON.parse(localStorage.getItem(SETTINGS)||'{}'),history=JSON.parse(localStorage.getItem(IMPORT_LOG_KEY)||'[]');
  return validatePayload({days:days,payroll:meta.payroll||{},recoveries:meta.recoveries||[],importHistory:history})
